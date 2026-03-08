@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Network Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="logo_smk.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="md5.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:'Inter', sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 12px;
+      }
+
+      /* CONTAINER */
+
+      .container {
+        width: 900px;
+        max-width: 100%;
+        margin: auto;
+
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+
+        display: flex;
+      }
+
+      /* LEFT PANEL */
+
+      .left {
+        width: 40%;
+        background: #2b6cb0;
+        color: white;
+
+        padding: 40px 25px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      /* LOGO */
+
+      .school-logo {
+        width: 120px;
+        margin-bottom: 20px;
+      }
+
+      /* TEXT */
+
+      .network-title {
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .network-sub {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      /* WIFI ANIMATION */
+
+      .wifi-animation {
+        margin-top: 35px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .wifi {
+        position: relative;
+        width: 60px;
+        height: 40px;
+        margin: 0 auto;
+      }
+
+      .wifi span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: auto;
+
+        border: 3px solid white;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+
+        border-radius: 50%;
+
+        width: 100%;
+        height: 100%;
+
+        opacity: 0;
+
+        animation: wifi 2s infinite;
+      }
+
+      .wifi span:nth-child(1) {
+        animation-delay: 0s;
+      }
+
+      .wifi span:nth-child(2) {
+        width: 40px;
+        height: 30px;
+        animation-delay: 0.4s;
+      }
+
+      .wifi span:nth-child(3) {
+        width: 20px;
+        height: 15px;
+        animation-delay: 0.8s;
+      }
+
+      @keyframes wifi {
+        0% {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+
+        50% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          transform: scale(1.2);
+        }
+      }
+
+      .status-text {
+        margin-top: 10px;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      /* NETWORK STATUS */
+
+      .network-status {
+        margin-top: 15px;
+        font-size: 13px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #4cff4c;
+        border-radius: 50%;
+        animation: blink 1.5s infinite;
+      }
+
+      @keyframes blink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* CLOCK */
+
+      .network-time {
+        margin-top: 10px;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      /* DEV INFO */
+
+      .dev-desktop {
+        margin-top: 25px;
+        font-size: 12px;
+        opacity: 0.8;
+        line-height: 1.5;
+      }
+
+      /* RIGHT PANEL */
+
+      .right {
+        width: 60%;
+        padding: 35px;
+        text-align: center;
+      }
+
+      /* PROFILE */
+
+      .profile {
+        width: 90px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 15px;
+      }
+
+      /* TITLE */
+
+      .title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      /* ERROR */
+
+      .error {
+        background: #ffecec;
+        color: #c20000;
+        padding: 8px;
+        border-radius: 4px;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+
+      /* INPUT */
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+
+        font-size: 14px;
+      }
+
+      /* BUTTON */
+
+      button {
+        width: 100%;
+        padding: 10px;
+
+        border: none;
+        border-radius: 4px;
+
+        background: #2b6cb0;
+        color: white;
+
+        font-size: 14px;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: all 0.2s ease;
+      }
+
+      button:hover {
+        background: #1f4f85;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      /* FOOTER */
+
+      .footer {
+        margin-top: 12px;
+        font-size: 11px;
+        color: #888;
+      }
+
+      /* MOBILE CREDIT */
+
+      .dev-mobile {
+        display: none;
+        font-size: 11px;
+        opacity: 0.7;
+        margin-top: 10px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .left {
+          width: 100%;
+          padding: 30px 20px;
+        }
+
+        .right {
+          width: 100%;
+          padding: 25px 20px;
+        }
+
+        .dev-desktop {
+          display: none;
+        }
+
+        .dev-mobile {
+          display: block;
+        }
+      }
+    </style>
+
+    <script>
+      function doLogin() {
+        var u = document.login.username.value;
+        var p = document.login.password.value;
+
+        document.sendin.username.value = u;
+
+        document.sendin.password.value = hexMD5(
+          "$(chap-id)" + p + "$(chap-challenge)",
+        );
+
+        document.sendin.submit();
+
+        return false;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="left">
+        <img src="logo_smk.png" class="school-logo" />
+
+        <div class="network-title">SMK Network</div>
+
+        <div class="network-sub">Authentication Portal</div>
+
+        <div class="wifi-animation">
+          <div class="wifi">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="status-text">Hotspot Network Active</div>
+        </div>
+
+        <div class="network-status">
+          <span class="dot"></span>
+          Network Online
+        </div>
+
+        <div class="network-time" id="clock"></div>
+
+        <div class="dev-desktop">
+          Developed by<br />
+          Wicaksono<br />
+          XII TKJ 1 • NIS 14243
+        </div>
+      </div>
+
+      <div class="right">
+        <img src="profil.jpg" class="profile" />
+
+        <div class="title">Network Access Login</div>
+
+        <div class="subtitle">Silakan masuk untuk menggunakan jaringan</div>
+
+        $(if error)
+        <div class="error">$(error)</div>
+        $(endif)
+
+        <form name="login" onSubmit="return doLogin()">
+          <input
+            type="text"
+            name="username"
+            value="$(username)"
+            placeholder="Username"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+
+          <button type="submit">Sign In</button>
+        </form>
+
+        <form name="sendin" action="$(link-login-only)" method="post">
+          <input type="hidden" name="username" />
+          <input type="hidden" name="password" />
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true" />
+
+          $(if chap-id)
+          <input type="hidden" name="chap-id" value="$(chap-id)" />
+          <input
+            type="hidden"
+            name="chap-challenge"
+            value="$(chap-challenge)"
+          />
+          $(endif)
+        </form>
+
+        <div class="footer">Network Authentication Portal</div>
+
+        <div class="dev-mobile">
+          Developed by Wicaksono • XII TKJ 1 • NIS 14243
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString("id-ID");
+
+        document.getElementById("clock").innerText = "System Time : " + time;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>

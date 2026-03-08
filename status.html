@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Status Hotspot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#000,#b30000);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.box{
+    background:rgba(0,0,0,0.85);
+    width:330px;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px red;
+}
+
+.box img{
+    width:130px;
+    height:170px;
+    object-fit:cover;
+    border-radius:12px;
+    border:3px solid red;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#ff4444;
+}
+
+.info{
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.status{
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    margin:10px 0;
+    text-align:left;
+    font-size:14px;
+}
+
+.status b{
+    color:#ff5555;
+}
+
+button{
+    width:95%;
+    padding:11px;
+    background:red;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:7px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:darkred;
+}
+
+.thanks{
+    margin-top:10px;
+    font-size:13px;
+    color:#ccc;
+    line-height:1.5;
+}
+
+.footer{
+    font-size:12px;
+    margin-top:10px;
+    color:#aaa;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- FOTO -->
+<img src="profil.jpg.jpeg">
+
+<h2>Status Hotspot</h2>
+
+<!-- IDENTITAS -->
+<div class="info">
+<b>Nama:</b> Khoiruz Zabit Taqwa<br>
+<b>Kelas:</b> XII TKJ 1<br>
+<b>NIS:</b> 14220
+</div>
+
+<!-- STATUS -->
+<div class="status">
+
+<b>Username :</b> $(username)<br>
+<b>IP Address :</b> $(ip)<br>
+<b>MAC :</b> $(mac)<br>
+<b>Waktu Online :</b> $(uptime)<br>
+<b>Download :</b> $(bytes-in)<br>
+<b>Upload :</b> $(bytes-out)<br>
+<b>Sisa Waktu :</b> $(session-time-left)<br>
+
+</div>
+
+<!-- TERIMAKASIH -->
+<div class="thanks">
+🙏 Terima kasih telah menggunakan layanan hotspot kami.<br>
+Gunakan internet dengan bijak dan bertanggung jawab.
+</div>
+
+<!-- LOGOUT -->
+<form action="$(link-logout)" method="post">
+<button type="submit">LOGOUT</button>
+</form>
+
+<div class="footer">
+© Hotspot TKJ | 2026
+</div>
+
+</div>
+
+</body>
+</html>
